@@ -27,3 +27,8 @@ Demo login after seeding is **demo@example.com** with password **DemoSweety2026!
 - Valid slot values and the database's unique account/date/slot constraint enforce the four-reading limit even when submissions overlap. A create request on a full day shows the daily limit.
 - Passwords are bcrypt-hashed. Sessions use random tokens in HTTP-only cookies with hashed tokens stored in PostgreSQL. Local development uses HTTP. A hosted setup should use HTTPS, secure cookies, and a same-origin proxy for `/api`.
 - With more time I would add per-account timezones, login rate limiting, session cleanup, and browser-level regression tests.
+
+## Screenshots
+
+- [Reports dashboard](docs/reports.png)
+- [Reading history](docs/reading-history.png)
