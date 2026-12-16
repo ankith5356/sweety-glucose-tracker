@@ -19,7 +19,7 @@ function formatDate(date, options = { day: 'numeric', month: 'short', year: 'num
 }
 
 function Brand() {
-  return <div className="brand"><span className="mark" aria-hidden="true">S</span> Sweety</div>;
+  return <div className="brand">Sweety</div>;
 }
 
 function Auth({ onLogin }) {
@@ -49,13 +49,9 @@ function Auth({ onLogin }) {
   }
 
   return <main className="auth">
-    <section className="auth-intro">
-      <Brand />
-      <div><p className="eyebrow">BLOOD GLUCOSE TRACKER</p><h1>Your glucose<br />journal.</h1>
-        <p>Log daily readings and see how they come together across the month.</p></div>
-    </section>
     <section className="panel auth-form" aria-labelledby="auth-title">
-      <h2 id="auth-title">{signup ? 'Create an account' : 'Log in'}</h2>
+      <Brand />
+      <h1 id="auth-title">{signup ? 'Create an account' : 'Log in'}</h1>
       <form key={String(signup)} onSubmit={submit}>
         {signup && <label>Name<input name="name" autoComplete="name" maxLength={100} required /></label>}
         <label>Email<input name="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required /></label>
@@ -77,7 +73,7 @@ const reportTitles = { daily: 'Daily', monthToDate: 'Month-to-date', monthly: 'M
 function Report({ name, report }) {
   const { start, end, count, average, lowest, highest } = report;
   return <article className={'panel report ' + (name === 'daily' ? 'report-primary' : '')}>
-    <h3>{reportTitles[name]}</h3>
+    <h2>{reportTitles[name]}</h2>
     <p className="muted">{start === end ? formatDate(start) : formatDate(start, { day: 'numeric', month: 'short' }) + ' – ' + formatDate(end)}</p>
     {count === 0 ? <p className="empty">No readings for this period yet.</p> : <dl className="metrics">
       <div><dt>Average</dt><dd>{average.toFixed(1)} <small>mg/dl</small></dd></div>
@@ -183,12 +179,11 @@ function Dashboard({ user, signOut }) {
         <button className="nav" aria-current={page === 'reports' ? 'page' : undefined} onClick={() => setPage('reports')}>Reports</button>
         <button className="nav" aria-current={page === 'history' ? 'page' : undefined} onClick={() => setPage('history')}>Reading history</button>
       </nav>
-      <button className="secondary" onClick={logout}>Log out</button>
+      <div className="account"><span>{user.name}</span><button className="secondary" onClick={logout}>Log out</button></div>
     </div></header>
     <main className="dashboard">
       <div className="welcome">
-        <div><p className="eyebrow">BLOOD GLUCOSE TRACKER</p><h1>{page === 'reports' ? 'Glucose overview' : 'Reading history'}</h1>
-          <p className="muted">{page === 'reports' ? 'Welcome, ' + user.name + '.' : 'View and manage your recorded readings.'}</p></div>
+        <h1>{page === 'reports' ? 'Glucose reports' : 'Reading history'}</h1>
         {page === 'reports' && <label className="report-date">Report date
           <input type="date" value={selected} max={user.today} onChange={(event) => {
             setSelected(event.target.value);
@@ -202,7 +197,6 @@ function Dashboard({ user, signOut }) {
       <div className="workspace">
         <div className="main-area">
           {page === 'reports' && <>
-            <h2>Reports</h2>
             {selectedError ? <p className="error" role="alert">{selectedError}</p> : reports?.daily.end === selected
               ? <div className="reports">{Object.entries(reports).map(([key, report]) => <Report key={key} name={key} report={report} />)}</div>
               : !loadError && <p role="status">Loading reports…</p>}
